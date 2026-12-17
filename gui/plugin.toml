@@ -1,0 +1,11 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "usage-pill"
+name = "Session spend"
+version = "0.2.0"
+contract = "1.21"
+description = "Estimated session spend and share of OpenCode Go limits above the composer"
+entry = "init.js"
+capabilities = ["network"]
+
+[[stores]]
+name = "settings"

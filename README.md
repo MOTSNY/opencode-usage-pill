@@ -32,8 +32,10 @@ Go monthly limits.
 
 ## Requirements
 
-- OpenCode Desktop **2.3.2** (the GUI plugin API is experimental and may change
-  between releases).
+- OpenCode Desktop **2.6.0** or newer. Desktop 2.6 moved GUI plugins from the
+  legacy Electron/SolidJS SDK (`@opencode/plugin/gui`, prebuilt `.cjs`) to
+  zero-build Psychoscript GUI plugins (`plugin.toml` + CommonJS `.js`). The old
+  `gui-experimental.cjs` bundle is ignored by 2.6 and logs a migration warning.
 - The official account percentages and the `Console Activity` link require an
   OpenCode Console sign-in. The estimate itself works without it.
 - Tested on Windows 11. macOS and Linux are not tested.
@@ -42,8 +44,8 @@ Go monthly limits.
 
 ## Install
 
-The prebuilt GUI bundle is committed, and the server part has no runtime
-dependencies. There is no `npm install` step for normal use.
+The GUI part is plain JavaScript and needs no build step, and the server part
+has no runtime dependencies. There is no `npm install` step for normal use.
 
 1. Clone this repository somewhere stable, **outside**
    `~/.config/opencode/plugins/`. That folder is auto-loaded, so a clone inside
@@ -74,6 +76,9 @@ On Windows use forward slashes, for example:
 
 3. Reload the server: run `opencode reload` in a terminal, or restart the
    OpenCode background service. Then press `Ctrl+R` in the desktop window.
+4. On the first run, Desktop asks to enable the plugin and lists its declared
+   `network` capability (used only to fetch the public Go catalog). Approve it
+   once; the answer is remembered for the plugin's current files.
 
 The plugin id is `usage-pill`, so settings survive if you move the directory.
 
@@ -113,10 +118,11 @@ cost = input × P_in + (output + reasoning) × P_out
 ```
 
 Prices come from the public Go catalog
-(`https://opencode.ai/inference/go/v1/models`), with the catalog's peak
-multipliers applied by the message's UTC timestamp. The plugin groups messages
-by the model that actually produced them; `model-switched` events are used to
-attribute history that is not loaded yet.
+(`https://opencode.ai/inference/go/v1/models`) and the local model catalog
+(`GET /api/model`), with the catalog's peak multipliers applied by the
+message's UTC timestamp. The plugin groups messages by the model that actually
+produced them; `model-switched` events are used to attribute history that is
+not loaded yet.
 
 The official account percentages come from
 `/api/experimental/usage/limits`; they are account-wide and are not the same as
@@ -127,20 +133,25 @@ the session's estimated share of model limits.
 ```bash
 npm install
 npm run typecheck
-npm run build
 ```
 
-`npm run build` writes the single prebuilt `gui-experimental.cjs` bundle.
-Commit the rebuilt bundle when changing `src/`.
+There is no build step: `gui/init.js` and its local CommonJS modules are loaded
+directly by OpenCode Desktop. The GUI manifest is `gui/plugin.toml`; the local
+package exposes it as `./gui-experimental` from `package.json`, which is the
+entry Desktop resolves for GUI plugins.
 
 The server part is `src/index.js`; it is intentionally empty and has no runtime
-dependencies. The GUI part is `src/gui.tsx`; the shared calculation is in
-`src/usage.ts` and `src/catalog.ts`.
+dependencies. The GUI part is in `gui/`: `init.js` wires contributions and
+services, `data.js` reads session/message/model/limit data from the local
+server, `usage.js` and `catalog.js` contain the shared calculation, `view.js`
+builds the popover and Settings UI with `@opencode/ui`, and `locales/` holds the
+English and Russian catalogs.
 
 ## Privacy
 
-- Reads local session/message data through the OpenCode Desktop client.
-- Fetches the public Go catalog from `opencode.ai`.
+- Reads local session/message data through the local OpenCode server.
+- Fetches the public Go catalog from `opencode.ai` using the declared
+  `network` capability.
 - Does not send API keys, prompts, or session contents to the plugin author.
 - The Go catalog request is public and unauthenticated.
 
