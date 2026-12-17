@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage pill example</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111216;
+    --panel: #1a1c22;
+    --line: #2b2e37;
+    --text: #e8e9ed;
+    --muted: #8b8f9b;
+    --accent: #8ab4f8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    color: var(--text);
+    font: 12px/17px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #card {
+    width: 324px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  }
+  .heading {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 16px;
+    margin-bottom: 7px;
+  }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .total { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chip {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 5px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .meta { color: var(--muted); font-size: 11px; line-height: 16px; }
+  .divider { height: 1px; background: var(--line); margin: 5px 0; }
+  .main-sub { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .muted { color: var(--muted); }
+  .value { font-variant-numeric: tabular-nums; }
+  .label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 16px;
+  }
+  .model { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; line-height: 16px; }
+  .model-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .model-value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sum { color: var(--muted); font-size: 11px; line-height: 16px; }
+  .account { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11px; line-height: 16px; }
+  .console { text-align: right; color: var(--muted); font-size: 11px; line-height: 16px; }
+</style>
+</head>
+<body>
+  <section id="card" role="region" aria-label="Usage pill example">
+    <div class="heading">Session spend</div>
+
+    <div class="row">
+      <span class="total">≈$0.996</span>
+      <span class="chip">Go ▸</span>
+    </div>
+    <div class="meta">49.6M · cache 95%</div>
+
+    <div class="divider"></div>
+
+    <div class="main-sub">
+      <span><span class="muted">Main</span> <span class="value">$0.900</span></span>
+      <span><span class="muted">Subagents (3)</span> <span class="value">$0.097</span></span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="label">Models</div>
+    <div class="model">
+      <span class="model-name">DeepSeek V4.1 Flash 1017</span>
+      <span class="model-value">$0.911 · ≈0.91%</span>
+    </div>
+    <div class="model">
+      <span class="model-name">Kimi K3.1 Pro</span>
+      <span class="model-value">$0.056 · ≈0.37%</span>
+    </div>
+    <div class="model">
+      <span class="model-name">Hy4</span>
+      <span class="model-value">$0.030 · ≈0.05%</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sum">Σ by model limits ≈1.33% (estimate, not billing)</div>
+    <div class="account">
+      <span class="muted">Account (official)</span>
+      <span class="value">5h 3% · wk 14% · mo 22%</span>
+    </div>
+    <div class="console">Console Activity ↗</div>
+  </section>
+</body>
+</html>
