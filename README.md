@@ -86,6 +86,32 @@ The plugin id is `usage-pill`, so settings survive if you move the directory.
 > local plugin folders there are loaded automatically, and two copies with the
 > same id fail with `Duplicate plugin ID`.
 
+## Update
+
+For an existing checkout, including upgrading from **0.1.x** (the legacy
+Electron/Solid GUI bundle that Desktop 2.6 ignores):
+
+1. Pull the latest commit in the plugin directory:
+
+   ```bash
+   git pull --ff-only
+   ```
+
+   No `npm install` or build is needed for normal use; Desktop 2.6 loads the
+   `gui/` folder directly.
+2. Reload the server with `opencode reload`, then press `Ctrl+R` in the desktop
+   window.
+3. Approve the one-time enable prompt for the updated plugin files (it lists the
+   `network` capability used for the public Go catalog).
+4. Your existing `opencode.jsonc` entry and options (`enabled`, `plan`,
+   `history`) keep working. Settings changed in the old Electron UI are not
+   migrated; the plugin starts from the options in `opencode.jsonc` and defaults.
+
+If the pill is still missing, check **Settings → Extensions → Plugins** for
+`usage-pill` and press **Reload**. A log line about
+`legacy Electron .cjs GUI bundle` means the server is still using the old
+checkout or has not reloaded yet.
+
 ## Options
 
 | Option    | Values                              | Default    | Meaning |
